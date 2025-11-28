@@ -1,0 +1,41 @@
+# StudentTable Component
+
+A small, self-contained React component that fetches and displays student records from an API. It includes loading and error states, client-side searching, and pagination. Ideal for prototypes, demos, and small admin dashboards.
+
+---
+
+## Files added
+- `src/components/StudentTable.jsx` — main React component.
+
+---
+
+## Features
+- Fetches student data from a configurable `apiUrl` (defaults to `https://jsonplaceholder.typicode.com/users`).
+- Optionally uses `axios` via dynamic import (`useAxios` prop).
+- Shows a loading spinner while fetching.
+- Displays a clear error panel with Reload and Retry actions.
+- Client-side search (name, email, phone).
+- Simple pagination with Prev / Next controls.
+- Lightweight, Tailwind-ready markup and classes.
+
+---
+
+## Props
+- `apiUrl` (string) — API endpoint to fetch student data.  
+  *Default:* `https://jsonplaceholder.typicode.com/users`
+- `useAxios` (boolean) — Use axios for fetching if `true` (dynamic import).  
+  *Default:* `false`
+- `pageSize` (number) — Rows per page.  
+  *Default:* `5`
+
+---
+
+## Quick usage
+1. Copy `src/components/StudentTable.jsx` into your React project.
+2. Import and use:
+```jsx
+import StudentTable from './components/StudentTable';
+
+function App() {
+  return <StudentTable apiUrl="https://jsonplaceholder.typicode.com/users" pageSize={5} />;
+}
